@@ -24,7 +24,8 @@ The dashboard talks to the GitHub API with a **fine-grained personal access toke
 
 ## D5. PWA and offline (2026-12-15)
 - `dashboard/manifest.webmanifest` + `dashboard/sw.js`, scope `./` (the dashboard folder).
-- Service worker: cache-first for the app shell and `/shared` files, network-first for `api.github.com` with the last good response cached so lists still show offline. Bump the cache version on every change to cached files.
+- Service worker: cache-first for the app shell and `/shared` files only. Bump the cache version on every change to cached files. It only deletes caches named `studio-*`, because other apps share the `tomsteuten.github.io` origin.
+- The service worker never caches GitHub API responses (REVIEWER, PR #10). Screens that need offline data keep a small snapshot in `shared/storage.js`, tagged with the repo and the token's account, and clear it when the token is removed or changed.
 - Show a small "Offline, showing saved data" banner when offline.
 
 ## D6. BUILDER is Claude Code, no Gemini action (2026-12-16)
