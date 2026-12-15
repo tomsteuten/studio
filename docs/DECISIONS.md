@@ -27,11 +27,8 @@ The dashboard talks to the GitHub API with a **fine-grained personal access toke
 - Service worker: cache-first for the app shell and `/shared` files, network-first for `api.github.com` with the last good response cached so lists still show offline. Bump the cache version on every change to cached files.
 - Show a small "Offline, showing saved data" banner when offline.
 
-## D6. Gemini workflows (2026-12-15)
-Copied from Google's official `run-gemini-cli` examples (`gemini-dispatch`, `gemini-invoke`, `gemini-plan-execute`), with two changes:
-1. The automatic PR review and issue triage jobs are removed, because ChatGPT dot is REVIEWER and LEAD owns labels and triage.
-2. Nothing else changed. LEAD's GitHub actions show under Tom's account, so LEAD's `@gemini-cli` comments trigger Gemini like Tom's. LEAD starts those comments with `@gemini-cli LEAD (Claude Duet):` so it's clear who wrote them. Plan approval (`/approve`) stays with Tom unless he tells LEAD otherwise.
-Auth is a Gemini API key in the `GEMINI_API_KEY` repo secret, added by Tom.
+## D6. BUILDER is Claude Code, no Gemini action (2026-12-16)
+Tom doesn't want to need a Gemini API key, so BUILDER is Claude Code instead of Gemini. The Gemini workflows and GEMINI.md were removed; BUILDER's brief is `CLAUDE.md` (same rules, branch `claude/<issue-number>-short-name`). LEAD starts Claude Code sessions for `role:builder` Issues from Tom's Claude app; nothing runs in GitHub Actions apart from the Pages deploy. LEAD still only merges after REVIEWER (ChatGPT dot) approves.
 
 ## D7. Deploy (2026-12-15)
 `.github/workflows/pages.yml` deploys the whole repo to GitHub Pages on every push to `main`, using the official `actions/upload-pages-artifact` and `actions/deploy-pages`. Pages source must be set to "GitHub Actions".

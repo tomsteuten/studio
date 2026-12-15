@@ -30,7 +30,7 @@ jobs:
       - name: 'Build site folder'
         run: |-
           mkdir -p _site
-          rsync -a --exclude '.git' --exclude '.github' --exclude '_site' --exclude '.gemini' ./ _site/
+          rsync -a --exclude '.git' --exclude '.github' --exclude '_site' ./ _site/
 
       - name: 'Configure Pages'
         uses: 'actions/configure-pages@v5'
