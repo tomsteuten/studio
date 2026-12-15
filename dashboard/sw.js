@@ -2,7 +2,6 @@
 // Bump CACHE_VERSION whenever any file in SHELL changes.
 const CACHE_VERSION = 'v1';
 const SHELL_CACHE = `studio-shell-${CACHE_VERSION}`;
-const API_CACHE = 'studio-api';
 
 const SHELL = [
   './',
@@ -28,7 +27,8 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((keys) =>
       Promise.all(
         keys
-          .filter((key) => key.startsWith('studio-shell-') && key !== SHELL_CACHE)
+          // Only Studio's own caches: other apps share this github.io origin.
+          .filter((key) => key.startsWith('studio-') && key !== SHELL_CACHE)
           .map((key) => caches.delete(key)),
       ),
     ),
@@ -41,11 +41,9 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
 
-  // GitHub API: network first, fall back to the last good response.
-  if (url.origin === 'https://api.github.com') {
-    event.respondWith(networkFirst(request));
-    return;
-  }
+  // GitHub API calls are never cached here: they go straight to the network.
+  // Offline snapshots of work data are handled by the screens themselves (#7),
+  // scoped to the account and cleared when the token is removed.
 
   // Our own files: cache first, then network.
   if (url.origin === self.location.origin) {
@@ -54,16 +52,3 @@ self.addEventListener('fetch', (event) => {
     );
   }
 });
-
-async function networkFirst(request) {
-  const cache = await caches.open(API_CACHE);
-  try {
-    const response = await fetch(request);
-    if (response.ok) cache.put(request, response.clone());
-    return response;
-  } catch (err) {
-    const cached = await cache.match(request);
-    if (cached) return cached;
-    throw err;
-  }
-}
