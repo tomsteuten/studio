@@ -64,9 +64,9 @@ The agents cannot talk to each other directly. All coordination happens in Issue
 This repo uses Google's official `google-github-actions/run-gemini-cli` example workflows (dispatch, invoke, plan-execute):
 
 - A comment that **starts with** `@gemini-cli` on an Issue or PR runs Gemini. Gemini reads the Issue, `GEMINI.md`, `STUDIO.md` and `docs/DECISIONS.md`, and replies.
-- For code changes, Gemini first posts a **plan** comment. Nothing is built until a human maintainer approves it by commenting `@gemini-cli /approve <plan-comment-url-or-id>`. Google's action only accepts that approval from a human repo owner or collaborator, so **Tom approves plans** (LEAD will point him at each one, and the dashboard will get an Approve button).
+- For code changes, Gemini first posts a **plan** comment. Nothing is built until a maintainer approves it by commenting `@gemini-cli /approve <plan-comment-url-or-id>`. **Tom approves plans** unless he tells LEAD otherwise (LEAD points him at each one, and the dashboard will get an Approve button).
 - After approval Gemini creates the branch, commits and opens the PR.
-- Only comments from Tom or from LEAD (`claude[bot]`) can start Gemini. See `docs/DECISIONS.md`.
+- Only comments from repo owners or collaborators start Gemini. LEAD's comments appear under Tom's account and start with `LEAD (Claude Duet):` after the tag. See `docs/DECISIONS.md`.
 
 The workflows need a repo secret called `GEMINI_API_KEY`, which Tom adds himself. Never ask for it, print it or commit it.
 

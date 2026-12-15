@@ -30,7 +30,7 @@ The dashboard talks to the GitHub API with a **fine-grained personal access toke
 ## D6. Gemini workflows (2026-12-15)
 Copied from Google's official `run-gemini-cli` examples (`gemini-dispatch`, `gemini-invoke`, `gemini-plan-execute`), with two changes:
 1. The automatic PR review and issue triage jobs are removed, because ChatGPT dot is REVIEWER and LEAD owns labels and triage.
-2. The dispatcher also accepts `@gemini-cli` comments from LEAD's GitHub App bot, so LEAD can hand work to BUILDER. Plan approval (`/approve`) is unchanged: Google's action only accepts it from a human owner or collaborator, so Tom approves plans.
+2. Nothing else changed. LEAD's GitHub actions show under Tom's account, so LEAD's `@gemini-cli` comments trigger Gemini like Tom's. LEAD starts those comments with `@gemini-cli LEAD (Claude Duet):` so it's clear who wrote them. Plan approval (`/approve`) stays with Tom unless he tells LEAD otherwise.
 Auth is a Gemini API key in the `GEMINI_API_KEY` repo secret, added by Tom.
 
 ## D7. Deploy (2026-12-15)

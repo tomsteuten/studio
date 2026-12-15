@@ -36,22 +36,12 @@ jobs:
           env | grep '^DEBUG_'
 
   dispatch:
-    # Studio change (docs/DECISIONS.md D6): no auto triage/review on open.
-    # Runs when a comment starts with @gemini-cli and comes from a repo
-    # OWNER/MEMBER/COLLABORATOR, or from LEAD's GitHub App bot (claude[bot]).
-    # LEAD's bot cannot use /approve; plan approval stays with a human
-    # (Google's action enforces this too).
+    # Studio change (docs/DECISIONS.md D6): comments only, no auto triage/review on open.
+    # Runs when a comment starts with @gemini-cli from a repo OWNER/MEMBER/COLLABORATOR.
     if: |-
-      startsWith(github.event.comment.body || github.event.review.body, '@gemini-cli') && (
-        (
-          github.event.sender.type == 'User' &&
-          contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association || github.event.review.author_association)
-        ) || (
-          github.event.sender.type == 'Bot' &&
-          github.event.sender.login == 'claude[bot]' &&
-          !startsWith(github.event.comment.body || github.event.review.body, '@gemini-cli /approve')
-        )
-      )
+      github.event.sender.type == 'User' &&
+      startsWith(github.event.comment.body || github.event.review.body, '@gemini-cli') &&
+      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association || github.event.review.author_association)
     runs-on: 'ubuntu-latest'
     permissions:
       contents: 'read'
