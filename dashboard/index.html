@@ -4,14 +4,53 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Studio</title>
+  <meta name="description" content="Tom's personal AI dev studio">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
   <link rel="stylesheet" href="../shared/ui.css">
+  <link rel="stylesheet" href="./dashboard.css">
+  <script type="module" src="./app.js"></script>
 </head>
 <body>
   <main>
-    <h1>Studio</h1>
-    <div class="card">
-      <p>The dashboard is being built. Follow progress in the repo's Issues.</p>
-    </div>
+    <div id="offline-banner" class="banner" role="status" hidden>You're offline. Showing what's saved on this phone.</div>
+
+    <section id="screen-request" data-screen="request" hidden>
+      <h1>Request</h1>
+      <div class="card">
+        <p><strong>Coming soon.</strong> Type what you want built here and it becomes a GitHub Issue.</p>
+      </div>
+    </section>
+
+    <section id="screen-work" data-screen="work" hidden>
+      <h1>Work</h1>
+      <div class="card">
+        <p><strong>Coming soon.</strong> Open Issues and PRs, their status, and which agent has each.</p>
+      </div>
+    </section>
+
+    <section id="screen-apps" data-screen="apps" hidden>
+      <h1>Apps</h1>
+      <div class="card">
+        <p><strong>Coming soon.</strong> Every app in the studio, with a live link.</p>
+      </div>
+    </section>
+
+    <section id="screen-settings" data-screen="settings" hidden>
+      <h1>Settings</h1>
+      <div class="card">
+        <p><strong>Coming soon.</strong> Save your GitHub token on this phone.</p>
+      </div>
+    </section>
   </main>
+
+  <nav class="bottom" aria-label="Main">
+    <a href="#request" data-tab="request"><span class="tab-icon" aria-hidden="true">✏️</span>Request</a>
+    <a href="#work" data-tab="work"><span class="tab-icon" aria-hidden="true">📋</span>Work</a>
+    <a href="#apps" data-tab="apps"><span class="tab-icon" aria-hidden="true">🧩</span>Apps</a>
+    <a href="#settings" data-tab="settings"><span class="tab-icon" aria-hidden="true">⚙️</span>Settings</a>
+  </nav>
 </body>
 </html>

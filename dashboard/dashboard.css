@@ -1,0 +1,4 @@
+/* Dashboard-only tweaks on top of ../shared/ui.css */
+.tab-icon { font-size: 1.3rem; line-height: 1; }
+nav.bottom a { padding-top: 6px; }
+section[data-screen] h1 { margin-top: 4px; }
