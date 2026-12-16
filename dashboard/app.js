@@ -79,6 +79,11 @@ updateOnlineState();
 showGallery();
 
 if ('serviceWorker' in navigator) {
+  // On the first visit the list was fetched before the worker took over. Fetch it once more
+  // through the worker so the latest copy is saved for offline (the worker also saves it on install).
+  if (!navigator.serviceWorker.controller) {
+    navigator.serviceWorker.addEventListener('controllerchange', showGallery, { once: true });
+  }
   navigator.serviceWorker.register('./sw.js').catch((err) => {
     console.warn('Service worker registration failed', err);
   });
