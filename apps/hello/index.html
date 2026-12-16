@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hello · Studio</title>
+  <link rel="stylesheet" href="../../shared/ui.css">
+  <style>
+    body { padding-bottom: env(safe-area-inset-bottom); }
+    .count { font-size: 3rem; font-weight: 700; margin: 8px 0 16px; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <main>
+    <p><a href="../../dashboard/">← Studio</a></p>
+    <h1>👋 Hello</h1>
+    <div class="card">
+      <p>A tiny sample app. It counts your taps and remembers them on this phone.</p>
+      <p class="count" id="count" aria-live="polite">0</p>
+      <div class="row">
+        <button type="button" class="primary" id="tap">Tap me</button>
+        <button type="button" id="reset">Reset</button>
+      </div>
+    </div>
+  </main>
+  <script type="module">
+    import { load, save } from '../../shared/storage.js';
+    const KEY = 'hello:count';
+    const out = document.getElementById('count');
+    let count = Number(load(KEY, 0)) || 0;
+    const show = () => { out.textContent = String(count); };
+    document.getElementById('tap').addEventListener('click', () => { count += 1; save(KEY, count); show(); });
+    document.getElementById('reset').addEventListener('click', () => { count = 0; save(KEY, count); show(); });
+    show();
+  </script>
+</body>
+</html>

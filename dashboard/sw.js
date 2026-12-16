@@ -1,7 +1,9 @@
 // Studio dashboard service worker (docs/DECISIONS.md D5).
 // Bump CACHE_VERSION whenever any file in SHELL changes.
-const CACHE_VERSION = 'v1';
+const CACHE_VERSION = 'v2';
 const SHELL_CACHE = `studio-shell-${CACHE_VERSION}`;
+// Last copy of /apps/ JSON (index.json, app.json) for the gallery offline (D8).
+const DATA_CACHE = 'studio-data-v1';
 
 const SHELL = [
   './',
@@ -28,7 +30,7 @@ self.addEventListener('activate', (event) => {
       Promise.all(
         keys
           // Only Studio's own caches: other apps share this github.io origin.
-          .filter((key) => key.startsWith('studio-') && key !== SHELL_CACHE)
+          .filter((key) => key.startsWith('studio-') && key !== SHELL_CACHE && key !== DATA_CACHE)
           .map((key) => caches.delete(key)),
       ),
     ),
@@ -42,13 +44,29 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
 
   // GitHub API calls are never cached here: they go straight to the network.
-  // Offline snapshots of work data are handled by the screens themselves (#7),
-  // scoped to the account and cleared when the token is removed.
+
+  if (url.origin !== self.location.origin) return;
+
+  // The gallery's app list: network first so new apps show up, last copy kept for offline.
+  const appsPath = new URL('../apps/', self.location).pathname;
+  if (url.pathname.startsWith(appsPath) && url.pathname.endsWith('.json')) {
+    event.respondWith(
+      fetch(request)
+        .then((res) => {
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(DATA_CACHE).then((cache) => cache.put(request, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(request, { ignoreSearch: true })
+          .then((hit) => hit || Promise.reject(new Error('offline')))),
+    );
+    return;
+  }
 
   // Our own files: cache first, then network.
-  if (url.origin === self.location.origin) {
-    event.respondWith(
-      caches.match(request, { ignoreSearch: true }).then((hit) => hit || fetch(request)),
-    );
-  }
+  event.respondWith(
+    caches.match(request, { ignoreSearch: true }).then((hit) => hit || fetch(request)),
+  );
 });
