@@ -4,7 +4,7 @@ You are BUILDER in this repo. Claude Duet is LEAD, ChatGPT dot is REVIEWER. Read
 
 ## Your job
 - Implement the Issue you were handed. Only that Issue, nothing extra.
-- Build dashboard features in /dashboard and games/apps in /apps/<name>. Reuse /shared instead of duplicating code.
+- Build dashboard features in /dashboard and games/apps in /apps/<name> (add the folder name to apps/index.json). Reuse /shared instead of duplicating code.
 - Mobile-first: everything must work well on a Samsung S25 in Chrome. Vanilla JS unless DECISIONS.md says otherwise.
 - Claim the Issue first: comment "claimed by Claude Code" and set status:in-progress.
 - Open one small PR per Issue, branch claude/<issue-number>-short-name, linking the Issue, with phone test steps. Set status:review and role:reviewer.

@@ -13,8 +13,8 @@ Phone test checklist. Every PR copies the relevant lines into its "How to test o
 
 ## Dashboard
 - [ ] Add to Home screen works and opens full-screen.
-- [ ] Turn on flight mode and reopen: the dashboard loads and shows the last saved lists with the offline banner.
-- [ ] With no token saved, the dashboard says so and links to Settings instead of erroring.
+- [ ] Turn on flight mode and reopen: the dashboard loads and shows the last saved app list with the offline banner.
+- [ ] Every app in `apps/index.json` shows in the gallery and its card opens the app.
 
 ## Apps and games
 - [ ] Opens from the gallery link.

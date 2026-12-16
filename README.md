@@ -1,6 +1,6 @@
 # Studio
 
-Tom's personal AI dev studio. A phone-first dashboard turns requests into GitHub Issues, and AI agents build them as apps in this one repo.
+Tom's personal AI dev studio. Tom asks Claude Duet for what he wants, AI agents build it as apps in this one repo, and a phone-first dashboard shows every live app.
 
 - Rules for every agent: [STUDIO.md](STUDIO.md)
 - Builder brief: [CLAUDE.md](CLAUDE.md)

@@ -4,7 +4,7 @@ The single source of truth for every agent working in this repo. Read this and `
 
 ## What Studio is
 
-Studio is Tom's personal AI dev studio. Tom types a request into the dashboard on his phone, it becomes a GitHub Issue, and the agents build it. Every game and utility app lives in this one repo under `/apps/<name>`. No other repos are ever created.
+Studio is Tom's personal AI dev studio. Tom asks Claude Duet for what he wants built, Claude Duet turns it into a GitHub Issue, and the agents build it. The dashboard is a home screen gallery of his live apps. Every game and utility app lives in this one repo under `/apps/<name>`. No other repos are ever created.
 
 Tom uses a Samsung S25 in Chrome almost exclusively. Everything must work well there first.
 
@@ -12,8 +12,9 @@ Tom uses a Samsung S25 in Chrome almost exclusively. Everything must work well t
 
 | Path | What lives there | Owner |
 |---|---|---|
-| `/dashboard` | The Studio PWA (request box, work list, app gallery) | BUILDER builds, LEAD owns architecture |
-| `/apps/<name>` | One folder per game or utility app, each self-contained with its own `index.html` | BUILDER |
+| `/dashboard` | The Studio PWA: a gallery of the live apps | BUILDER builds, LEAD owns architecture |
+| `/apps/<name>` | One folder per game or utility app, each self-contained with its own `index.html` and `app.json` | BUILDER |
+| `/apps/index.json` | The list of app folders the gallery shows. Every new app adds its folder name here | BUILDER |
 | `/shared` | Common UI, storage and GitHub helpers used by the dashboard and apps | LEAD |
 | `/docs` | `DECISIONS.md` (architecture log) and `QA.md` (phone test checklist) | LEAD |
 | `.github/workflows` | Pages deploy | LEAD, changes need Tom |
@@ -33,7 +34,7 @@ LEAD and BUILDER both work through Tom's GitHub account, so their comments, comm
 ## Rules
 
 1. **Claiming.** Claim an Issue by commenting `claimed by <agent>` and setting `status:in-progress`. Never work on an Issue someone else has claimed.
-2. **Branches.** One branch per Issue: `<agent>/<issue-number>-short-name` (for example `claude/6-request-box`). Small PRs only.
+2. **Branches.** One branch per Issue: `<agent>/<issue-number>-short-name` (for example `claude/12-job-log`). Small PRs only.
 3. **PRs.** Every PR links its Issue (`Closes #N`), says how to test it on a phone, and gets reviewed by REVIEWER before merge.
 4. **Merging.** LEAD merges after REVIEWER approves. Squash merges only.
 5. **Limits.** Max 3 PRs per agent per day. If stuck after 2 attempts, comment what's blocking you and label `needs-tom`. Don't loop.
@@ -54,7 +55,7 @@ LEAD and BUILDER both work through Tom's GitHub account, so their comments, comm
 
 ## Issue lifecycle
 
-1. Tom's request arrives as an Issue (from the dashboard) labelled `role:lead`.
+1. Tom asks Claude Duet for something, and LEAD writes it up as an Issue labelled `role:lead`.
 2. LEAD scopes it into one or more small Issues (each under a day's work) with acceptance criteria and phone test steps, labelled `status:ready`.
 3. LEAD hands an Issue to BUILDER: labels it `role:builder` and starts a Claude Code session on it with a clear instruction (see below).
 4. BUILDER claims it, builds it, opens one PR, sets `status:review` and `role:reviewer`.
