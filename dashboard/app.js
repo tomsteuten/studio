@@ -1,5 +1,5 @@
 // Studio dashboard shell: hash routing, offline banner, service worker.
-// Screens are filled in by later Issues (#5 settings, #6 request, #7 work, #8 apps).
+// Screens are filled in by their own modules (settings.js for #5; #6 request, #7 work, #8 apps to come).
 
 const SCREENS = ['request', 'work', 'apps', 'settings'];
 const DEFAULT_SCREEN = 'request';

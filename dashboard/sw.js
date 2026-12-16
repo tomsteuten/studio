@@ -1,12 +1,13 @@
 // Studio dashboard service worker (docs/DECISIONS.md D5).
 // Bump CACHE_VERSION whenever any file in SHELL changes.
-const CACHE_VERSION = 'v1';
+const CACHE_VERSION = 'v2';
 const SHELL_CACHE = `studio-shell-${CACHE_VERSION}`;
 
 const SHELL = [
   './',
   './index.html',
   './app.js',
+  './settings.js',
   './dashboard.css',
   './manifest.webmanifest',
   './icons/icon-192.png',

@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="../shared/ui.css">
   <link rel="stylesheet" href="./dashboard.css">
   <script type="module" src="./app.js"></script>
+  <script type="module" src="./settings.js"></script>
 </head>
 <body>
   <main>
@@ -19,6 +20,10 @@
 
     <section id="screen-request" data-screen="request" hidden>
       <h1>Request</h1>
+      <div class="card" data-needs-token hidden>
+        <p><strong>Add your GitHub token in Settings</strong> so the dashboard can talk to the studio repo.</p>
+        <a class="btn primary" href="#settings">Go to Settings</a>
+      </div>
       <div class="card">
         <p><strong>Coming soon.</strong> Type what you want built here and it becomes a GitHub Issue.</p>
       </div>
@@ -26,6 +31,10 @@
 
     <section id="screen-work" data-screen="work" hidden>
       <h1>Work</h1>
+      <div class="card" data-needs-token hidden>
+        <p><strong>Add your GitHub token in Settings</strong> so the dashboard can talk to the studio repo.</p>
+        <a class="btn primary" href="#settings">Go to Settings</a>
+      </div>
       <div class="card">
         <p><strong>Coming soon.</strong> Open Issues and PRs, their status, and which agent has each.</p>
       </div>
@@ -33,6 +42,10 @@
 
     <section id="screen-apps" data-screen="apps" hidden>
       <h1>Apps</h1>
+      <div class="card" data-needs-token hidden>
+        <p><strong>Add your GitHub token in Settings</strong> so the dashboard can talk to the studio repo.</p>
+        <a class="btn primary" href="#settings">Go to Settings</a>
+      </div>
       <div class="card">
         <p><strong>Coming soon.</strong> Every app in the studio, with a live link.</p>
       </div>
@@ -40,8 +53,27 @@
 
     <section id="screen-settings" data-screen="settings" hidden>
       <h1>Settings</h1>
+      <div class="card" id="token-saved" hidden>
+        <p><strong>Token saved on this phone.</strong> It's only sent to GitHub.</p>
+        <button type="button" id="token-remove" class="danger">Remove token</button>
+      </div>
+
       <div class="card">
-        <p><strong>Coming soon.</strong> Save your GitHub token on this phone.</p>
+        <h2>GitHub token</h2>
+        <p>The dashboard needs a GitHub token that can only reach the studio repo. It stays on this phone.</p>
+        <a class="btn" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Make a token on GitHub ↗</a>
+        <ol class="steps">
+          <li><strong>Repository access:</strong> Only select repositories, then pick <code>tomsteuten/studio</code>.</li>
+          <li><strong>Permissions:</strong> Issues: Read and write. Pull requests: Read-only. Contents: Read-only. (Metadata is added for you.)</li>
+          <li><strong>Expiration:</strong> your choice.</li>
+          <li>Tap <strong>Generate token</strong>, copy it, and paste it below.</li>
+        </ol>
+        <form id="token-form" autocomplete="off">
+          <label for="token-input">Token</label>
+          <input id="token-input" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Paste token here">
+          <button type="submit" id="token-save" class="primary">Save</button>
+        </form>
+        <p id="token-status" class="status" role="status" hidden></p>
       </div>
     </section>
   </main>
